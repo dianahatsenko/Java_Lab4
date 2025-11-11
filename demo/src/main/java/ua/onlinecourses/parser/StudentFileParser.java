@@ -27,10 +27,18 @@ public class StudentFileParser {
    
    public static List<Student> parseFromCSV(String filePath) throws IOException, InvalidDataException, URISyntaxException {
         List<Student> students = new ArrayList<>();
-       ClassLoader classloader = Thread.currentThread().getContextClassLoader();
-       URL url = classloader.getResource(filePath);
-       assert url != null;
-       Path path = Paths.get(url.toURI());
+       Path path;
+       try {
+           ClassLoader classloader = Thread.currentThread().getContextClassLoader();
+           URL url = classloader.getResource(filePath);
+           if (url != null) {
+               path = Paths.get(url.toURI());
+           } else {
+               path = Paths.get(filePath);
+           }
+       } catch (URISyntaxException e) {
+           path = Paths.get(filePath);
+       }
 
         if (!Files.exists(path)) {
             throw new IOException("File not found: " + filePath);

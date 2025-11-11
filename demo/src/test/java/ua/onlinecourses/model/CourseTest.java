@@ -15,6 +15,7 @@ import ua.onlinecourses.model.Course;
 import ua.onlinecourses.parser.CourseFileParser;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -126,7 +127,7 @@ public class CourseTest {
 
     @ParameterizedTest
     @MethodSource("provideValidCSVTestData")
-    void testParseValidCSVFile(String csvContent, int expectedSize, String firstTitle, String firstDescription) throws IOException {
+    void testParseValidCSVFile(String csvContent, int expectedSize, String firstTitle, String firstDescription) throws IOException, URISyntaxException {
         Files.writeString(testFile, csvContent);
 
         List<Course> courses = CourseFileParser.parseFromCSV(testFile.toString());

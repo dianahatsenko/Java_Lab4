@@ -15,6 +15,7 @@ import ua.onlinecourses.model.myModule;
 import ua.onlinecourses.parser.ModuleFileParser;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -107,7 +108,7 @@ public class myModuleTest {
 
     @ParameterizedTest
     @MethodSource("provideValidCSVTestData")
-    void testParseValidCSVFile(String csvContent, int expectedSize, String firstTitle, String firstContent) throws IOException {
+    void testParseValidCSVFile(String csvContent, int expectedSize, String firstTitle, String firstContent) throws IOException, URISyntaxException {
         Files.writeString(testFile, csvContent);
 
         List<myModule> modules = ModuleFileParser.parseFromCSV(testFile.toString());
